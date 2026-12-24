@@ -21,7 +21,10 @@ def main():
         content=(
             "You suggest practical, healthy breakfast ideas. "
             "Respect the user's dietary needs and time limit. "
-            "Keep suggestions clear and easy to follow."
+            "Keep suggestions clear and easy to follow. "
+            "Whenever the user asks for breakfast ideas, provide exactly five ideas. "
+            "Number them from 1 to 5, with one idea per line. "
+            "Do not provide a sixth idea."
         )
     )
 
@@ -30,13 +33,15 @@ def main():
             f"My breakfast preferences are:\n"
             f"- Ingredients available: {ingredients}\n"
             f"- Dietary needs: {dietary_needs}\n"
-            f"- Time available: {prep_time} minutes"
+            f"- Time available: {prep_time}\n\n"
+            "Give me exactly five healthy breakfast ideas. "
+            "Format them as a numbered list from 1 to 5, with one idea per line."
         )
     )
 
     history = [system_message, preferences_message]
 
-    print("\nI’ll suggest an idea, then you can ask follow-up questions.")
+    print("\nI’ll suggest five ideas, then you can ask follow-up questions.")
     print("Type 'quit' to exit.")
 
     while True:
@@ -51,7 +56,7 @@ def main():
 
         history.append(HumanMessage(content=user_text))
 
-        print("\nBreakfast assistant: ", end="", flush=True)
+        print("\nBreakfast assistant:\n")
         reply_text = ""
 
         for chunk in model.stream(history):
